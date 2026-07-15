@@ -1,0 +1,51 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+    <title>Dogs Page</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1> Dogs Breed</h1>
+    <div id="cards"></div>
+    <script src="script.js"></script>
+
+    </div>
+
+    <script>
+
+        let card = document.getElementById('cards')
+        async function dogsBreed(params) {
+            try{
+                const response = await fetch("https://dog.ceo/api/breeds/list/all");
+                const data = await response.json();
+                
+                for (const [breed, subBreeds] of Object.entries(data.message)) {
+                        const imgResponse = await fetch(`https://dog.ceo/api/breed/${breed}/images/random`);
+                        const imgData = await imgResponse.json();
+                        card.innerHTML += `<h2>${breed}</h2><img src="${imgData.message}" width="200">`;
+                        subBreeds.forEach(sub => {card.innerHTML += `<p> ${sub}</p>`;});
+                    }
+            }catch(error){
+                console.log(error);
+                
+            }
+        }
+
+        dogsBreed();
+    </script>
+</body>
+</html>  -->
+<DOCTYPE html> 
+<html lang="en"> 
+    <head> <meta charset="UTF-8">
+         <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+         <title>Dog Breed Gallery</title> <link rel="stylesheet" href="style.css"> 
+        </head> <body> <header class="heading-container"> 
+            <h1>Dog Breeds</h1> </header> <div id="cards">
+
+            </div> <script src="index.js"></script>
+         </body> 
+         </html>
